@@ -1,0 +1,135 @@
+CREATE DATABASE IF NOT EXISTS guanxiang_db DEFAULT CHARACTER SET utf8mb4;
+USE guanxiang_db;
+
+CREATE TABLE IF NOT EXISTS system_user (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(50) UNIQUE,
+  password VARCHAR(100),
+  real_name VARCHAR(50),
+  phone VARCHAR(20),
+  role VARCHAR(30),
+  status TINYINT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS planting_base (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  base_name VARCHAR(100),
+  location VARCHAR(255),
+  area_size DECIMAL(10,2),
+  manager_name VARCHAR(50),
+  manager_phone VARCHAR(20),
+  soil_type VARCHAR(50),
+  remark VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS aquilaria_tree (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  tree_code VARCHAR(50) UNIQUE,
+  tree_name VARCHAR(100),
+  variety VARCHAR(100),
+  growth_cycle_month INT,
+  suitable_environment VARCHAR(255),
+  remark VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS planting_batch (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  batch_no VARCHAR(50) UNIQUE,
+  base_id BIGINT,
+  tree_id BIGINT,
+  planting_date DATE,
+  quantity INT,
+  survival_rate DECIMAL(5,2),
+  status VARCHAR(30),
+  remark VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS daily_care_record (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  batch_id BIGINT,
+  care_date DATE,
+  care_type VARCHAR(50),
+  material_used VARCHAR(255),
+  operator_id BIGINT,
+  effect_evaluation VARCHAR(255),
+  remark VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS pest_control_record (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  batch_id BIGINT,
+  record_date DATE,
+  pest_name VARCHAR(100),
+  symptom_desc VARCHAR(255),
+  control_method VARCHAR(255),
+  drug_used VARCHAR(100),
+  operator_id BIGINT,
+  result_desc VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS harvest_record (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  batch_id BIGINT,
+  harvest_date DATE,
+  harvest_quantity DECIMAL(10,2),
+  quality_grade VARCHAR(30),
+  operator_id BIGINT,
+  remark VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS processing_record (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  harvest_id BIGINT,
+  process_date DATE,
+  process_type VARCHAR(50),
+  input_quantity DECIMAL(10,2),
+  output_quantity DECIMAL(10,2),
+  loss_rate DECIMAL(5,2),
+  operator_id BIGINT,
+  remark VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS warehouse_info (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  warehouse_code VARCHAR(50) UNIQUE,
+  product_name VARCHAR(100),
+  product_type VARCHAR(50),
+  stock_quantity DECIMAL(10,2),
+  unit VARCHAR(20),
+  inbound_date DATE,
+  storage_location VARCHAR(100),
+  status VARCHAR(30),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sales_record (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  sales_no VARCHAR(50) UNIQUE,
+  warehouse_id BIGINT,
+  customer_name VARCHAR(100),
+  sales_date DATE,
+  sales_quantity DECIMAL(10,2),
+  unit_price DECIMAL(10,2),
+  total_amount DECIMAL(12,2),
+  sales_person_id BIGINT,
+  remark VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
